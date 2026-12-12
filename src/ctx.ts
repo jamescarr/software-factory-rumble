@@ -67,6 +67,21 @@ export class UsageError extends Fail {
   }
 }
 
+/** After a kill, how long the rest of the process group gets to react to SIGTERM before SIGKILL. */
+export const KILL_GRACE_MS = 1000;
+
+function signalGroup(pid: number, signal: "SIGTERM" | "SIGKILL"): void {
+  try {
+    process.kill(-pid, signal);
+  } catch {
+    // The group is already gone.
+  }
+}
+
+/**
+ * The child leads its own process group, so killing it takes its descendants too: a timed-out
+ * zeroshot or a stopped Symphony daemon must not keep pushing to the arena while it is graded.
+ */
 const spawnLogged: Spawn = (cmd, args, opts) => {
   const fd = openSync(opts.logFile, "a");
   let proc: Bun.Subprocess;
@@ -77,16 +92,28 @@ const spawnLogged: Spawn = (cmd, args, opts) => {
       stdin: "ignore",
       stdout: fd,
       stderr: fd,
+      detached: true,
     });
   } catch {
     closeSync(fd);
     return { exited: Promise.resolve(127), kill: () => {} };
   }
-  const exited = proc.exited.then((code) => {
+  let killed = false;
+  const exited = proc.exited.then(async (code) => {
     closeSync(fd);
+    if (killed) {
+      await Bun.sleep(KILL_GRACE_MS);
+      signalGroup(proc.pid, "SIGKILL");
+    }
     return code;
   });
-  return { exited, kill: () => proc.kill() };
+  return {
+    exited,
+    kill: () => {
+      killed = true;
+      signalGroup(proc.pid, "SIGTERM");
+    },
+  };
 };
 
 export function defaultCtx(): Ctx {
