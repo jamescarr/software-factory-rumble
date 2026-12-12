@@ -57,6 +57,8 @@ export interface TaskRecord {
   kind: "bug" | "feature";
   issue: number | null;
   fed_at: string | null;
+  /** When the trigger went out: the label was added, or the command started. */
+  triggered_at: string | null;
   command: CommandRecord | null;
   pr: PrRecord | null;
   issue_state: IssueState | null;

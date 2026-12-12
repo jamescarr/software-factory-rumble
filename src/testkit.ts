@@ -100,7 +100,18 @@ export function writeFixtures(root: string): void {
 }
 
 export function task(over: Partial<TaskRecord> = {}): TaskRecord {
-  return { tier: 1, kind: "bug", issue: null, fed_at: null, command: null, pr: null, issue_state: null, grade: null, ...over };
+  return {
+    tier: 1,
+    kind: "bug",
+    issue: null,
+    fed_at: null,
+    triggered_at: null,
+    command: null,
+    pr: null,
+    issue_state: null,
+    grade: null,
+    ...over,
+  };
 }
 
 export function runRecord(over: Partial<RunRecord> = {}): RunRecord {

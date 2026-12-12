@@ -128,6 +128,7 @@ export async function createArena(ctx: Ctx, opts: CreateOptions): Promise<RunRec
       kind: task.kind,
       issue: null,
       fed_at: null,
+      triggered_at: null,
       command: null,
       pr: null,
       issue_state: null,

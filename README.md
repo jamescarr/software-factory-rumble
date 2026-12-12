@@ -45,7 +45,7 @@ The last text line of each starts with its prefix.
 | `doctor <contestant>` | Checks binaries, env vars and `gh auth`. Last line `DOCTOR: ready` or `DOCTOR: needs <list>`. |
 | `arena-create <pack> <contestant> [--owner login] [--yes]` | Creates the public arena repo, labels, secrets and rendered config, writes `runs/<id>/run.json`. `ARENA: <run-id> <url>`. |
 | `arena-archive <run-id>` | Archives the arena repo (the token cannot delete repos). |
-| `feed <run-id> [--interval s] [--tasks a,b]` | Files the pack's issues and triggers the contestant on each. `--interval 0` files the whole backlog (2 s apart); `--interval 600` drip-feeds one every ten minutes. Re-running resumes. `FEED: <n> issues`. |
+| `feed <run-id> [--interval s] [--tasks a,b]` | Files the pack's issues and triggers the contestant on each. `--interval 0` files the whole backlog (2 s apart); `--interval 600` drip-feeds one every ten minutes. Re-running resumes: a task whose trigger never went out gets it again without a second issue, and an issue that was filed but not recorded is adopted by title and body. `FEED: <n> issues`. |
 | `daemon <run-id>` | Runs the contestant's long-lived process in the foreground (Symphony). |
 | `watch <run-id> [--timeout m=180] [--quiet m=20] [--poll s=60]` | Polls PRs and issues into `run.json` until every fed task is settled. `WATCH: <settled>/<n> settled`. |
 | `grade <run-id>` | Checks out each PR head, runs visible checks and the held-out suite. `GRADE: mean <x> over <n> tasks`. |
