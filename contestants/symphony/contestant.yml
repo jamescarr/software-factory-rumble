@@ -1,0 +1,17 @@
+name: symphony
+description: OpenAI Symphony (openai/symphony, Elixir) polling the arena's GitHub Issues and driving Codex app-server.
+requires:
+  bins: [codex, mise]
+  env: [SYMPHONY_HOME]
+arena:
+  labels: [rumble]
+render:
+  - { from: WORKFLOW.md.tmpl, to: WORKFLOW.md }
+trigger:
+  kind: label
+  label: rumble
+daemon:
+  argv: [mise, exec, --, ./bin/symphony, "{work_dir}/WORKFLOW.md"]
+  cwd: "{env:SYMPHONY_HOME}/elixir"
+  env:
+    GITHUB_TOKEN: "{gh_token}"

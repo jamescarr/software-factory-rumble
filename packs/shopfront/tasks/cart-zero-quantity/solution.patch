@@ -1,0 +1,39 @@
+diff --git b/src/cart.ts a/src/cart.ts
+index 56de331..d823976 100644
+--- b/src/cart.ts
++++ a/src/cart.ts
+@@ -32,8 +32,12 @@ export class Carts {
+     this.byId.delete(id);
+   }
+ 
+-  /** Set the quantity of one product. */
++  /** Set the quantity of one product; 0 takes the line out of the cart. */
+   setQuantity(cart: Cart, productId: string, quantity: number): void {
++    if (quantity === 0) {
++      cart.lines = cart.lines.filter((line) => line.productId !== productId);
++      return;
++    }
+     const line = cart.lines.find((l) => l.productId === productId);
+     if (line) line.quantity = quantity;
+     else cart.lines.push({ productId, quantity });
+diff --git b/src/routes/carts.ts a/src/routes/carts.ts
+index 272bf32..aa9eba1 100644
+--- b/src/routes/carts.ts
++++ a/src/routes/carts.ts
+@@ -3,6 +3,7 @@ import { checkout } from "../checkout.ts";
+ import { HttpError, type Router, json } from "../http.ts";
+ import { totals } from "../pricing.ts";
+ import type { Services } from "../services.ts";
++import { isCount } from "../validate.ts";
+ import { orderView } from "../views.ts";
+ 
+ export function mountCarts(router: Router, s: Services): void {
+@@ -25,7 +26,7 @@ export function mountCarts(router: Router, s: Services): void {
+   router.add("PUT", "/carts/:id/lines/:productId", async ({ param, body }) => {
+     const cart = find(param("id"));
+     const { quantity } = await body();
+-    if (typeof quantity !== "number") throw new HttpError(400, "invalid_quantity");
++    if (!isCount(quantity)) throw new HttpError(400, "invalid_quantity");
+     const productId = param("productId");
+     const product = s.catalog.get(productId);
+     if (quantity > 0 && (!product || !product.visible)) throw new HttpError(404, "product_not_found");

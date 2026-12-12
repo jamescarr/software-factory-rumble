@@ -1,0 +1,27 @@
+name: zeroshot
+description: zeroshot (the-open-engine-company/zeroshot) in software-change mode, one local run per issue, opening a PR with --pr.
+model: "{env:RUMBLE_ZEROSHOT_MODEL}"
+requires:
+  bins: [zeroshot, claude]
+  env: [RUMBLE_ZEROSHOT_MODEL]
+render:
+  - { from: runtime.json.tmpl, to: runtime.json }
+trigger:
+  kind: command
+  concurrency: 2
+  timeout_minutes: 90
+  argv:
+    - zeroshot
+    - run
+    - --title
+    - "{repo}#{issue_number}"
+    - --template
+    - software-change
+    - --pr
+    - --worktree
+    - --task-from
+    - "{issue_url}"
+    - --uniform-runtime-config
+    - "{work_dir}/runtime.json"
+    - --cwd
+    - "{clone_dir}"

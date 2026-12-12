@@ -1,0 +1,23 @@
+name: Auto Fix Issue
+on:
+  issues:
+    types:
+      - labeled
+jobs:
+  auto_fix:
+    permissions:
+      contents: write
+      issues: write
+      pull-requests: write
+    uses: warpdotdev/oz-agent-action/.github/workflows/auto-fix-issue.yml@v1
+    with:
+      profile: ''
+      model: ''
+      name: ''
+      mcp: ''
+      skill: ''
+      cloud: false
+      host: ''
+      environment: ''
+    secrets:
+      WARP_API_KEY: ${{ secrets.WARP_API_KEY }}

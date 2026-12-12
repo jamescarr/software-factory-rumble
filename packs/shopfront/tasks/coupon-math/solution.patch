@@ -1,0 +1,49 @@
+diff --git b/src/coupons.ts a/src/coupons.ts
+index 7758a99..4269da6 100644
+--- b/src/coupons.ts
++++ a/src/coupons.ts
+@@ -22,7 +22,8 @@ export class Coupons {
+   }
+ }
+ 
+-/** Discount in cents for `baseCents`. */
++/** Discount in cents for `baseCents`, never more than the base itself. */
+ export function discountFor(coupon: Coupon, baseCents: number): number {
+-  return coupon.kind === "percent" ? Math.round((baseCents * coupon.value) / 100) : coupon.value;
++  const raw = coupon.kind === "percent" ? Math.round((baseCents * coupon.value) / 100) : coupon.value;
++  return Math.min(raw, baseCents);
+ }
+diff --git b/src/pricing.ts a/src/pricing.ts
+index 8cf9a53..2634ded 100644
+--- b/src/pricing.ts
++++ a/src/pricing.ts
+@@ -17,12 +17,11 @@ export interface Totals {
+   totalFormatted: string;
+ }
+ 
+-/** Subtotal, discount, tax and total for a set of priced lines. */
++/** Discount comes off the subtotal, then tax is charged on what is left. */
+ export function totals(lines: PricedLine[], coupon: Coupon | null): Totals {
+   const subtotalCents = lines.reduce((sum, line) => sum + line.lineTotalCents, 0);
+-  const grossCents = subtotalCents + taxOn(subtotalCents);
+-  const discountCents = coupon ? discountFor(coupon, grossCents) : 0;
++  const discountCents = coupon ? discountFor(coupon, subtotalCents) : 0;
+   const taxCents = taxOn(subtotalCents - discountCents);
+-  const totalCents = subtotalCents - discountCents + taxCents;
++  const totalCents = Math.max(0, subtotalCents - discountCents + taxCents);
+   return { subtotalCents, discountCents, taxCents, totalCents, totalFormatted: formatCents(totalCents) };
+ }
+diff --git b/src/routes/carts.ts a/src/routes/carts.ts
+index c1f6a3d..272bf32 100644
+--- b/src/routes/carts.ts
++++ a/src/routes/carts.ts
+@@ -38,6 +38,9 @@ export function mountCarts(router: Router, s: Services): void {
+     const { code } = await body();
+     const coupon = typeof code === "string" ? s.coupons.get(code) : undefined;
+     if (!coupon) throw new HttpError(404, "coupon_not_found");
++    if (totals(priceCart(cart, s.catalog), null).subtotalCents < coupon.minSpendCents) {
++      throw new HttpError(409, "coupon_min_spend");
++    }
+     s.carts.applyCoupon(cart, coupon.code);
+     return json(200, view(cart));
+   });

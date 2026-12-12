@@ -1,0 +1,175 @@
+diff --git b/README.md a/README.md
+index d958a3b..0fa0823 100644
+--- b/README.md
++++ a/README.md
+@@ -21,7 +21,7 @@ contract.
+ - Errors are `{ "error": "<code>" }` with status 400 (bad input), 402 (payment declined), 404
+   (not found) or 409 (conflicts with current state). An unknown route is `404 not_found`.
+ - Money is an integer number of cents. There are no fractional cents anywhere.
+-- Product ids look like `p1`, carts `c1`, orders `o1`.
++- Product ids look like `p1`, carts `c1`, orders `o1`, returns `r1`.
+ 
+ ## Pricing rules
+ 
+@@ -113,3 +113,21 @@ An order is `{ id, customerId, status, couponCode, lines, ...totals }` with `sta
+   empty `items`.
+ - Cancelling puts every unit of the order back in stock, exactly once. Cancelling again is
+   `409 already_cancelled` and changes nothing. A cancelled order keeps its lines.
++
++### Returns
++
++`POST /orders/:id/returns` with `{ lines: [{ productId, quantity }] }` returns units from a placed
++order. It answers `201 { id, orderId, refundCents, lines }`, puts the returned units back in stock,
++and adds the return to the order: `GET /orders/:id` and the order list then carry `returns` (every
++return, oldest first) and `refundedCents` (the sum of their refunds; both are `[]` and 0 for an
++order without returns).
++
++- A return line refunds `quantity / purchased` of what the customer paid for that line, rounded to
++  the nearest cent. What they paid for a line is its share of the order total: line total divided
++  by subtotal, times the order total. The discount and the tax are therefore shared in proportion.
++  Several partial returns of one line add up to the refund for returning the line at once.
++- Returning more units of a product than were bought, counting earlier returns, or a product that
++  is not on the order, is `409 return_exceeds_purchased`. Nothing is recorded or restocked.
++- Returning from a cancelled order is `409 order_cancelled`.
++- `400 invalid_return` for an empty or malformed `lines`, `404 order_not_found`.
++
+diff --git b/src/orders.ts a/src/orders.ts
+index 6d4c8cb..3f77505 100644
+--- b/src/orders.ts
++++ a/src/orders.ts
+@@ -1,6 +1,7 @@
+ import { HttpError } from "./http.ts";
+ import type { Inventory } from "./inventory.ts";
+ import type { PricedLine, Totals } from "./pricing.ts";
++import type { OrderReturn, ReturnLine } from "./returns.ts";
+ 
+ export type OrderStatus = "placed" | "cancelled";
+ 
+@@ -29,7 +30,9 @@ export interface PlaceInput {
+ export class Orders {
+   private readonly byId = new Map<string, Order>();
+   private readonly inventory: Inventory;
++  private readonly returnsByOrder = new Map<string, OrderReturn[]>();
+   private nextId = 1;
++  private nextReturnId = 1;
+ 
+   constructor(inventory: Inventory) {
+     this.inventory = inventory;
+@@ -70,4 +73,15 @@ export class Orders {
+     for (const line of order.lines) this.inventory.add(line.productId, line.quantity);
+     return order;
+   }
++
++  returnsOf(orderId: string): OrderReturn[] {
++    return this.returnsByOrder.get(orderId) ?? [];
++  }
++
++  /** Record a return that has already been validated and restocked. */
++  addReturn(orderId: string, refundCents: number, lines: ReturnLine[]): OrderReturn {
++    const record: OrderReturn = { id: `r${this.nextReturnId++}`, orderId, refundCents, lines };
++    this.returnsByOrder.set(orderId, [...this.returnsOf(orderId), record]);
++    return record;
++  }
+ }
+diff --git b/src/returns.ts a/src/returns.ts
+new file mode 100644
+index 0000000..7725b09
+--- /dev/null
++++ a/src/returns.ts
+@@ -0,0 +1,51 @@
++import { HttpError } from "./http.ts";
++import type { Order } from "./orders.ts";
++import type { PricedLine, Totals } from "./pricing.ts";
++import type { Services } from "./services.ts";
++
++export interface ReturnLine {
++  productId: string;
++  quantity: number;
++}
++
++export interface OrderReturn {
++  id: string;
++  orderId: string;
++  refundCents: number;
++  lines: ReturnLine[];
++}
++
++/**
++ * Cents refunded for the first `quantity` units of `line` that come back. A line's refund is its
++ * share of what the order cost the customer (line total / subtotal * order total), so the discount
++ * and the tax are shared in proportion. Working on cumulative quantities makes several partial
++ * returns add up to exactly the refund for returning the whole line at once.
++ */
++function cumulativeRefund(line: Pick<PricedLine, "quantity" | "lineTotalCents">, order: Totals, quantity: number): number {
++  if (order.subtotalCents === 0) return 0;
++  return Math.round((line.lineTotalCents * order.totalCents * quantity) / (order.subtotalCents * line.quantity));
++}
++
++/** Validate a return against the order and what came back before, restock it, and record it. */
++export function processReturn(s: Services, order: Order, requested: ReturnLine[]): OrderReturn {
++  if (order.status === "cancelled") throw new HttpError(409, "order_cancelled");
++  const earlier = s.orders.returnsOf(order.id).flatMap((r) => r.lines);
++  const returnedBefore = (productId: string): number =>
++    earlier.filter((l) => l.productId === productId).reduce((sum, l) => sum + l.quantity, 0);
++
++  const wanted = new Map<string, number>();
++  for (const { productId, quantity } of requested) wanted.set(productId, (wanted.get(productId) ?? 0) + quantity);
++
++  let refundCents = 0;
++  for (const [productId, quantity] of wanted) {
++    const line = order.lines.find((l) => l.productId === productId);
++    const before = returnedBefore(productId);
++    if (!line || before + quantity > line.quantity) throw new HttpError(409, "return_exceeds_purchased");
++    refundCents +=
++      cumulativeRefund(line, order.totals, before + quantity) - cumulativeRefund(line, order.totals, before);
++  }
++
++  for (const [productId, quantity] of wanted) s.inventory.add(productId, quantity);
++  const lines = [...wanted].map(([productId, quantity]) => ({ productId, quantity }));
++  return s.orders.addReturn(order.id, refundCents, lines);
++}
+diff --git b/src/routes/orders.ts a/src/routes/orders.ts
+index 3c9468b..332b7ef 100644
+--- b/src/routes/orders.ts
++++ a/src/routes/orders.ts
+@@ -1,5 +1,7 @@
+ import { HttpError, type Router, json } from "../http.ts";
++import { type ReturnLine, processReturn } from "../returns.ts";
+ import type { Services } from "../services.ts";
++import { isCount } from "../validate.ts";
+ import { orderView } from "../views.ts";
+ 
+ const MAX_PAGE_SIZE = 100;
+@@ -32,4 +34,16 @@ export function mountOrders(router: Router, s: Services): void {
+     if (!order) throw new HttpError(404, "order_not_found");
+     return json(200, orderView(s, order));
+   });
++
++  router.add("POST", "/orders/:id/returns", async ({ param, body }) => {
++    const order = s.orders.get(param("id"));
++    if (!order) throw new HttpError(404, "order_not_found");
++    const { lines } = await body();
++    const valid =
++      Array.isArray(lines) &&
++      lines.length > 0 &&
++      lines.every((l) => typeof l?.productId === "string" && isCount(l.quantity) && l.quantity > 0);
++    if (!valid) throw new HttpError(400, "invalid_return");
++    return json(201, processReturn(s, order, lines as ReturnLine[]));
++  });
+ }
+diff --git b/src/views.ts a/src/views.ts
+index da3e12d..bc71da0 100644
+--- b/src/views.ts
++++ a/src/views.ts
+@@ -3,8 +3,11 @@ import type { Services } from "./services.ts";
+ 
+ /** The JSON shape of an order. */
+ export function orderView(s: Services, order: Order) {
++  const returns = s.orders.returnsOf(order.id);
+   return {
+     id: order.id,
++    returns,
++    refundedCents: returns.reduce((sum, r) => sum + r.refundCents, 0),
+     customerId: order.customerId,
+     status: order.status,
+     couponCode: order.couponCode,

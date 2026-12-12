@@ -1,0 +1,12 @@
+{
+  "name": "software-factory-rumble",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "tsc --noEmit",
+    "test": "bun test src",
+    "rumble": "bun src/cli.ts"
+  },
+  "dependencies": { "yaml": "2.9.1" },
+  "devDependencies": { "typescript": "7.0.2", "@types/bun": "1.4.5" }
+}

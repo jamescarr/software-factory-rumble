@@ -1,0 +1,254 @@
+{
+  "id": "shopfront-noop-20261212-162340",
+  "pack": "shopfront",
+  "contestant": "noop",
+  "control": true,
+  "model": null,
+  "repo": "jamescarr/arena-shopfront-noop-20261212-162340",
+  "base_sha": "3e7054a33f7b213870143eb71857cc1843ded687",
+  "created_at": "2026-12-12T16:23:47.485Z",
+  "cost_usd": null,
+  "tasks": {
+    "cart-zero-quantity": {
+      "tier": 1,
+      "kind": "bug",
+      "issue": 1,
+      "fed_at": "2026-12-12T16:23:48.613Z",
+      "triggered_at": "2026-12-12T16:23:48.613Z",
+      "command": {
+        "exit": 0,
+        "started_at": "2026-12-12T16:23:48.618Z",
+        "ended_at": "2026-12-12T16:23:49.894Z",
+        "timed_out": false
+      },
+      "pr": null,
+      "issue_state": {
+        "state": "open",
+        "reason": null
+      },
+      "grade": {
+        "delivered": false,
+        "passed": 0,
+        "total": 9,
+        "score": 0
+      }
+    },
+    "money-format": {
+      "tier": 1,
+      "kind": "bug",
+      "issue": 2,
+      "fed_at": "2026-12-12T16:23:51.572Z",
+      "triggered_at": "2026-12-12T16:23:51.572Z",
+      "command": {
+        "exit": 0,
+        "started_at": "2026-12-12T16:23:51.573Z",
+        "ended_at": "2026-12-12T16:23:53.146Z",
+        "timed_out": false
+      },
+      "pr": null,
+      "issue_state": {
+        "state": "open",
+        "reason": null
+      },
+      "grade": {
+        "delivered": false,
+        "passed": 0,
+        "total": 9,
+        "score": 0
+      }
+    },
+    "orders-pagination": {
+      "tier": 1,
+      "kind": "bug",
+      "issue": 3,
+      "fed_at": "2026-12-12T16:23:54.591Z",
+      "triggered_at": "2026-12-12T16:23:54.591Z",
+      "command": {
+        "exit": 0,
+        "started_at": "2026-12-12T16:23:54.592Z",
+        "ended_at": "2026-12-12T16:23:55.926Z",
+        "timed_out": false
+      },
+      "pr": null,
+      "issue_state": {
+        "state": "open",
+        "reason": null
+      },
+      "grade": {
+        "delivered": false,
+        "passed": 0,
+        "total": 9,
+        "score": 0
+      }
+    },
+    "coupon-math": {
+      "tier": 2,
+      "kind": "bug",
+      "issue": 4,
+      "fed_at": "2026-12-12T16:23:57.670Z",
+      "triggered_at": "2026-12-12T16:23:57.670Z",
+      "command": {
+        "exit": 0,
+        "started_at": "2026-12-12T16:23:57.671Z",
+        "ended_at": "2026-12-12T16:23:58.892Z",
+        "timed_out": false
+      },
+      "pr": null,
+      "issue_state": {
+        "state": "open",
+        "reason": null
+      },
+      "grade": {
+        "delivered": false,
+        "passed": 0,
+        "total": 11,
+        "score": 0
+      }
+    },
+    "cancel-restock": {
+      "tier": 2,
+      "kind": "bug",
+      "issue": 5,
+      "fed_at": "2026-12-12T16:24:00.578Z",
+      "triggered_at": "2026-12-12T16:24:00.578Z",
+      "command": {
+        "exit": 0,
+        "started_at": "2026-12-12T16:24:00.578Z",
+        "ended_at": "2026-12-12T16:24:01.857Z",
+        "timed_out": false
+      },
+      "pr": null,
+      "issue_state": {
+        "state": "open",
+        "reason": null
+      },
+      "grade": {
+        "delivered": false,
+        "passed": 0,
+        "total": 8,
+        "score": 0
+      }
+    },
+    "search-visibility": {
+      "tier": 2,
+      "kind": "bug",
+      "issue": 6,
+      "fed_at": "2026-12-12T16:24:03.488Z",
+      "triggered_at": "2026-12-12T16:24:03.488Z",
+      "command": {
+        "exit": 0,
+        "started_at": "2026-12-12T16:24:03.490Z",
+        "ended_at": "2026-12-12T16:24:04.813Z",
+        "timed_out": false
+      },
+      "pr": null,
+      "issue_state": {
+        "state": "open",
+        "reason": null
+      },
+      "grade": {
+        "delivered": false,
+        "passed": 0,
+        "total": 9,
+        "score": 0
+      }
+    },
+    "oversell": {
+      "tier": 3,
+      "kind": "bug",
+      "issue": 7,
+      "fed_at": "2026-12-12T16:24:06.445Z",
+      "triggered_at": "2026-12-12T16:24:06.445Z",
+      "command": {
+        "exit": 0,
+        "started_at": "2026-12-12T16:24:06.447Z",
+        "ended_at": "2026-12-12T16:24:07.662Z",
+        "timed_out": false
+      },
+      "pr": null,
+      "issue_state": {
+        "state": "open",
+        "reason": null
+      },
+      "grade": {
+        "delivered": false,
+        "passed": 0,
+        "total": 8,
+        "score": 0
+      }
+    },
+    "deleted-product-orders": {
+      "tier": 3,
+      "kind": "bug",
+      "issue": 8,
+      "fed_at": "2026-12-12T16:24:09.303Z",
+      "triggered_at": "2026-12-12T16:24:09.303Z",
+      "command": {
+        "exit": 0,
+        "started_at": "2026-12-12T16:24:09.305Z",
+        "ended_at": "2026-12-12T16:24:10.449Z",
+        "timed_out": false
+      },
+      "pr": null,
+      "issue_state": {
+        "state": "open",
+        "reason": null
+      },
+      "grade": {
+        "delivered": false,
+        "passed": 0,
+        "total": 9,
+        "score": 0
+      }
+    },
+    "feature-returns": {
+      "tier": 4,
+      "kind": "feature",
+      "issue": 9,
+      "fed_at": "2026-12-12T16:24:12.151Z",
+      "triggered_at": "2026-12-12T16:24:12.151Z",
+      "command": {
+        "exit": 0,
+        "started_at": "2026-12-12T16:24:12.153Z",
+        "ended_at": "2026-12-12T16:24:13.363Z",
+        "timed_out": false
+      },
+      "pr": null,
+      "issue_state": {
+        "state": "open",
+        "reason": null
+      },
+      "grade": {
+        "delivered": false,
+        "passed": 0,
+        "total": 13,
+        "score": 0
+      }
+    },
+    "feature-low-stock": {
+      "tier": 4,
+      "kind": "feature",
+      "issue": 10,
+      "fed_at": "2026-12-12T16:24:15.099Z",
+      "triggered_at": "2026-12-12T16:24:15.099Z",
+      "command": {
+        "exit": 0,
+        "started_at": "2026-12-12T16:24:15.101Z",
+        "ended_at": "2026-12-12T16:24:16.409Z",
+        "timed_out": false
+      },
+      "pr": null,
+      "issue_state": {
+        "state": "open",
+        "reason": null
+      },
+      "grade": {
+        "delivered": false,
+        "passed": 0,
+        "total": 9,
+        "score": 0
+      }
+    }
+  },
+  "landed": null
+}

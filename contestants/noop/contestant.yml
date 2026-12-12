@@ -1,0 +1,6 @@
+name: noop
+description: Control. Does nothing; proves the grader scores an untouched arena at zero.
+control: true
+trigger:
+  kind: command
+  argv: ["true"]

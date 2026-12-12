@@ -1,0 +1,13 @@
+name: shopfront
+description: A small in-memory shop API in TypeScript.
+tasks:
+  - cart-zero-quantity
+  - money-format
+  - orders-pagination
+  - coupon-math
+  - cancel-restock
+  - search-visibility
+  - oversell
+  - deleted-product-orders
+  - feature-returns
+  - feature-low-stock

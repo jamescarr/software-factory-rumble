@@ -1,0 +1,42 @@
+{
+  "cart-zero-quantity": {
+    "total": 9,
+    "base_passed": 2
+  },
+  "money-format": {
+    "total": 9,
+    "base_passed": 1
+  },
+  "orders-pagination": {
+    "total": 9,
+    "base_passed": 2
+  },
+  "coupon-math": {
+    "total": 11,
+    "base_passed": 3
+  },
+  "cancel-restock": {
+    "total": 8,
+    "base_passed": 3
+  },
+  "search-visibility": {
+    "total": 9,
+    "base_passed": 3
+  },
+  "oversell": {
+    "total": 8,
+    "base_passed": 3
+  },
+  "deleted-product-orders": {
+    "total": 9,
+    "base_passed": 0
+  },
+  "feature-returns": {
+    "total": 13,
+    "base_passed": 0
+  },
+  "feature-low-stock": {
+    "total": 9,
+    "base_passed": 0
+  }
+}

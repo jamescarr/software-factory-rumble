@@ -1,0 +1,13 @@
+name: claude-action
+description: Baseline. One Claude Code GitHub Action run per labelled issue, no orchestration around it.
+model: null
+requires:
+  env: ["ANTHROPIC_API_KEY|CLAUDE_CODE_OAUTH_TOKEN"]
+arena:
+  overlay:
+    - { from: claude.yml, to: .github/workflows/claude.yml }
+  secrets: [ANTHROPIC_API_KEY, CLAUDE_CODE_OAUTH_TOKEN]
+  labels: [rumble]
+trigger:
+  kind: label
+  label: rumble

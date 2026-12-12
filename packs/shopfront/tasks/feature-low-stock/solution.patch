@@ -1,0 +1,61 @@
+diff --git b/README.md a/README.md
+index 0fa0823..9dfc2df 100644
+--- b/README.md
++++ a/README.md
+@@ -63,6 +63,12 @@ every visible product.
+ Deleting a product does not touch orders already placed: they keep the names, prices and totals
+ they had when they were placed. A cart that still holds a deleted product ignores that line.
+ 
++## Reports
++
++`GET /reports/low-stock?threshold=N` answers `200 { items: [{ productId, name, stock }] }` with
++every visible product whose stock is at most `N` (default 5), sorted by stock ascending and then by
++name. A `threshold` that is not a whole number of 0 or more is `400 invalid_threshold`.
++
+ ## Coupons
+ 
+ | Request | Success | Errors |
+diff --git b/src/app.ts a/src/app.ts
+index 1839b76..e73ea67 100644
+--- b/src/app.ts
++++ a/src/app.ts
+@@ -3,6 +3,7 @@ import { mountCarts } from "./routes/carts.ts";
+ import { mountCatalog } from "./routes/catalog.ts";
+ import { mountCoupons } from "./routes/coupons.ts";
+ import { mountOrders } from "./routes/orders.ts";
++import { mountReports } from "./routes/reports.ts";
+ import { createServices } from "./services.ts";
+ 
+ export interface App {
+@@ -17,5 +18,6 @@ export function createApp(): App {
+   mountCoupons(router, services);
+   mountCarts(router, services);
+   mountOrders(router, services);
++  mountReports(router, services);
+   return { fetch: (req) => router.handle(req) };
+ }
+diff --git b/src/routes/reports.ts a/src/routes/reports.ts
+new file mode 100644
+index 0000000..269cf7e
+--- /dev/null
++++ a/src/routes/reports.ts
+@@ -0,0 +1,19 @@
++import { HttpError, type Router, json } from "../http.ts";
++import type { Services } from "../services.ts";
++
++const DEFAULT_THRESHOLD = 5;
++
++export function mountReports(router: Router, s: Services): void {
++  router.add("GET", "/reports/low-stock", ({ query }) => {
++    const raw = query.get("threshold");
++    if (raw !== null && !/^\d+$/.test(raw)) throw new HttpError(400, "invalid_threshold");
++    const threshold = raw === null ? DEFAULT_THRESHOLD : Number(raw);
++    const items = s.catalog
++      .list()
++      .filter((product) => product.visible)
++      .map((product) => ({ productId: product.id, name: product.name, stock: s.inventory.get(product.id) ?? 0 }))
++      .filter((item) => item.stock <= threshold)
++      .sort((a, b) => a.stock - b.stock || a.name.localeCompare(b.name));
++    return json(200, { items });
++  });
++}
