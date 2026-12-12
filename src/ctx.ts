@@ -67,7 +67,7 @@ export class UsageError extends Fail {
   }
 }
 
-/** After a kill, how long the rest of the process group gets to react to SIGTERM before SIGKILL. */
+/** After a kill, how long the process group gets to react to SIGTERM before it is sent SIGKILL. */
 export const KILL_GRACE_MS = 1000;
 
 function signalGroup(pid: number, signal: "SIGTERM" | "SIGKILL"): void {
@@ -81,6 +81,8 @@ function signalGroup(pid: number, signal: "SIGTERM" | "SIGKILL"): void {
 /**
  * The child leads its own process group, so killing it takes its descendants too: a timed-out
  * zeroshot or a stopped Symphony daemon must not keep pushing to the arena while it is graded.
+ * SIGKILL follows on a timer, not on the leader's exit, so a leader that ignores SIGTERM is
+ * still stopped; `exited` resolves only after that sweep.
  */
 const spawnLogged: Spawn = (cmd, args, opts) => {
   const fd = openSync(opts.logFile, "a");
@@ -99,19 +101,22 @@ const spawnLogged: Spawn = (cmd, args, opts) => {
     return { exited: Promise.resolve(127), kill: () => {} };
   }
   let killed = false;
+  const { promise: swept, resolve: markSwept } = Promise.withResolvers<void>();
   const exited = proc.exited.then(async (code) => {
     closeSync(fd);
-    if (killed) {
-      await Bun.sleep(KILL_GRACE_MS);
-      signalGroup(proc.pid, "SIGKILL");
-    }
+    if (killed) await swept;
     return code;
   });
   return {
     exited,
     kill: () => {
+      if (killed) return;
       killed = true;
       signalGroup(proc.pid, "SIGTERM");
+      setTimeout(() => {
+        signalGroup(proc.pid, "SIGKILL");
+        markSwept();
+      }, KILL_GRACE_MS);
     },
   };
 };
