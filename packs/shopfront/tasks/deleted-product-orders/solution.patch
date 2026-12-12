@@ -1,0 +1,82 @@
+diff --git b/src/cart.ts a/src/cart.ts
+index 0c91ce4..56de331 100644
+--- b/src/cart.ts
++++ a/src/cart.ts
+@@ -45,11 +45,12 @@ export class Carts {
+   }
+ }
+ 
+-/** The cart's lines priced from the live catalog. */
++/** The cart's lines priced from the live catalog; products that no longer exist are left out. */
+ export function priceCart(cart: Cart, catalog: Catalog): PricedLine[] {
+   const priced: PricedLine[] = [];
+   for (const line of cart.lines) {
+-    const product = catalog.get(line.productId)!;
++    const product = catalog.get(line.productId);
++    if (!product) continue;
+     priced.push({
+       productId: line.productId,
+       name: product.name,
+diff --git b/src/orders.ts a/src/orders.ts
+index 3f77505..6f858c6 100644
+--- b/src/orders.ts
++++ a/src/orders.ts
+@@ -5,18 +5,12 @@ import type { OrderReturn, ReturnLine } from "./returns.ts";
+ 
+ export type OrderStatus = "placed" | "cancelled";
+ 
+-export interface StoredLine {
+-  productId: string;
+-  quantity: number;
+-  lineTotalCents: number;
+-}
+-
+ export interface Order {
+   id: string;
+   customerId: string;
+   status: OrderStatus;
+   couponCode: string | null;
+-  lines: StoredLine[];
++  lines: PricedLine[];
+   totals: Totals;
+ }
+ 
+@@ -38,14 +32,14 @@ export class Orders {
+     this.inventory = inventory;
+   }
+ 
+-  /** Record a paid order. */
++  /** Record a paid order. Lines are copied as they were priced at checkout. */
+   place(input: PlaceInput): Order {
+     const order: Order = {
+       id: `o${this.nextId++}`,
+       status: "placed",
+       customerId: input.customerId,
+       couponCode: input.couponCode,
+-      lines: input.lines.map(({ productId, quantity, lineTotalCents }) => ({ productId, quantity, lineTotalCents })),
++      lines: input.lines,
+       totals: input.totals,
+     };
+     this.byId.set(order.id, order);
+diff --git b/src/views.ts a/src/views.ts
+index bc71da0..0c4a13e 100644
+--- b/src/views.ts
++++ a/src/views.ts
+@@ -11,16 +11,7 @@ export function orderView(s: Services, order: Order) {
+     customerId: order.customerId,
+     status: order.status,
+     couponCode: order.couponCode,
+-    lines: order.lines.map((line) => {
+-      const product = s.catalog.get(line.productId)!;
+-      return {
+-        productId: line.productId,
+-        name: product.name,
+-        quantity: line.quantity,
+-        unitPriceCents: product.priceCents,
+-        lineTotalCents: line.lineTotalCents,
+-      };
+-    }),
++    lines: order.lines,
+     ...order.totals,
+   };
+ }

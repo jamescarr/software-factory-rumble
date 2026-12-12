@@ -1,0 +1,13 @@
+name: shopfront
+description: Software factory rumble arena - a small in-memory shop API in TypeScript (ten tasks, tiers 1-4).
+tasks:
+  - cart-zero-quantity
+  - money-format
+  - orders-pagination
+  - coupon-math
+  - cancel-restock
+  - search-visibility
+  - oversell
+  - deleted-product-orders
+  - feature-returns
+  - feature-low-stock

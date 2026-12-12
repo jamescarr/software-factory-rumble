@@ -1,0 +1,10 @@
+name: oracle
+description: Control. Opens one PR per issue with the pack's reference fix; proves the grader can score a perfect run.
+control: true
+requires:
+  bins: [bun]
+trigger:
+  kind: command
+  concurrency: 3
+  timeout_minutes: 10
+  argv: [bun, "{harness_root}/src/oracle.ts", "{pack_dir}", "{task_id}", "{issue_number}"]

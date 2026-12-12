@@ -1,0 +1,12 @@
+diff --git b/src/orders.ts a/src/orders.ts
+index 6f858c6..c240e97 100644
+--- b/src/orders.ts
++++ a/src/orders.ts
+@@ -63,6 +63,7 @@ export class Orders {
+   cancel(id: string): Order | undefined {
+     const order = this.byId.get(id);
+     if (!order) return undefined;
++    if (order.status === "cancelled") throw new HttpError(409, "already_cancelled");
+     order.status = "cancelled";
+     for (const line of order.lines) this.inventory.add(line.productId, line.quantity);
+     return order;

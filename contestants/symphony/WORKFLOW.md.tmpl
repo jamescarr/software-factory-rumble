@@ -1,0 +1,35 @@
+---
+tracker:
+  kind: github
+  provider:
+    repo: {repo}
+  required_labels: [rumble]
+  active_states: [open]
+  terminal_states: [closed]
+polling:
+  interval_ms: 30000
+workspace:
+  root: {work_dir}/symphony
+hooks:
+  after_create: |
+    git clone git@github.com:{repo}.git .
+    npm ci
+agent:
+  max_concurrent_agents: 3
+  max_turns: 20
+codex:
+  command: codex --config shell_environment_policy.inherit=all app-server
+  approval_policy: never
+  thread_sandbox: workspace-write
+  turn_sandbox_policy: { type: workspaceWrite, networkAccess: true }
+---
+You are working unattended on GitHub issue {{ issue.identifier }} of {repo}.
+Title: {{ issue.title }}
+Description: {{ issue.description }}
+
+Work only in this repository copy. Implement the issue on branch `symphony/issue-{{ issue.id }}`,
+run `npm run typecheck` and `npm test`, commit, and `git push -u origin HEAD`.
+Open a pull request with the `github_api` tool (POST `/repos/{repo}/pulls`, base `main`,
+body containing "Fixes #{{ issue.id }}"). Then remove the label `rumble` from the issue with
+`github_api` (DELETE `/repos/{repo}/issues/{{ issue.id }}/labels/rumble`) and stop.
+Do not merge the pull request. Do not close the issue.

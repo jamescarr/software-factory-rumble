@@ -1,0 +1,11 @@
+name: warp-factories
+description: Warp Factories (hosted). A labelled issue starts a factory run that opens a PR; a person merges.
+arena:
+  labels: [factory-ready]
+  manual: >-
+    In platform.warp.dev: install the `warp-factories` GitHub App on `{repo}`, and give the factory an
+    automation with trigger `provider: github`, `event: issue_labeled`,
+    `filter: { repos: [{repo}], labels: [factory-ready] }`. Done when a test label on a scratch issue starts a run.
+trigger:
+  kind: label
+  label: factory-ready

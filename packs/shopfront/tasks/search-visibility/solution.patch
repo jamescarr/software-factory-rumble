@@ -1,0 +1,30 @@
+diff --git b/src/catalog.ts a/src/catalog.ts
+index 966d47e..393ba44 100644
+--- b/src/catalog.ts
++++ a/src/catalog.ts
+@@ -19,9 +19,10 @@ export class Catalog {
+     return this.products.get(id);
+   }
+ 
+-  /** Products in creation order whose name starts with `search`. */
++  /** Products in creation order whose name matches `search`. */
+   list(search = ""): Product[] {
+-    return [...this.products.values()].filter((p) => p.name.startsWith(search));
++    const needle = search.trim().toLowerCase();
++    return [...this.products.values()].filter((p) => p.visible && p.name.toLowerCase().includes(needle));
+   }
+ 
+   setPrice(id: string, priceCents: number): Product | undefined {
+diff --git b/src/routes/catalog.ts a/src/routes/catalog.ts
+index df0b631..daff5e2 100644
+--- b/src/routes/catalog.ts
++++ a/src/routes/catalog.ts
+@@ -34,7 +34,7 @@ export function mountCatalog(router: Router, s: Services): void {
+ 
+   router.add("GET", "/products/:id", ({ param }) => {
+     const product = s.catalog.get(param("id"));
+-    if (!product) throw new HttpError(404, "product_not_found");
++    if (!product || !product.visible) throw new HttpError(404, "product_not_found");
+     return json(200, view(product));
+   });
+ 

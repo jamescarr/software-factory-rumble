@@ -1,0 +1,12 @@
+name: warp-oz-action
+description: Warp's Oz agent as a GitHub Action (warpdotdev/oz-agent-action), triggered by the oz-agent label.
+requires:
+  env: [WARP_API_KEY]
+arena:
+  overlay:
+    - { from: oz.yml, to: .github/workflows/oz.yml }
+  secrets: [WARP_API_KEY]
+  labels: [oz-agent]
+trigger:
+  kind: label
+  label: oz-agent

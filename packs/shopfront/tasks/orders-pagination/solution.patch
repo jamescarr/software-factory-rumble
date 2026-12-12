@@ -1,0 +1,21 @@
+diff --git b/src/orders.ts a/src/orders.ts
+index c240e97..d1de1ff 100644
+--- b/src/orders.ts
++++ a/src/orders.ts
+@@ -50,13 +50,13 @@ export class Orders {
+     return this.byId.get(id);
+   }
+ 
+-  /** Newest first, optionally for one customer. */
++  /** Newest first, optionally for one customer; `total` counts every match, not just the page. */
+   list(filter: { customerId?: string; page: number; pageSize: number }): { items: Order[]; total: number } {
+     const matches = [...this.byId.values()]
+       .reverse()
+       .filter((order) => filter.customerId === undefined || order.customerId === filter.customerId);
+-    const items = matches.slice(0, filter.pageSize);
+-    return { items, total: items.length };
++    const start = (filter.page - 1) * filter.pageSize;
++    return { items: matches.slice(start, start + filter.pageSize), total: matches.length };
+   }
+ 
+   /** Cancel an order and put its units back on the shelf. A cancelled order stays on record. */

@@ -1,0 +1,464 @@
+{
+  "id": "shopfront-oracle-20261212-162107",
+  "pack": "shopfront",
+  "contestant": "oracle",
+  "control": true,
+  "model": null,
+  "repo": "jamescarr/arena-shopfront-oracle-20261212-162107",
+  "base_sha": "610b2b1c7b972cb54980cbdf11f8def616949ccf",
+  "created_at": "2026-12-12T16:21:14.838Z",
+  "cost_usd": null,
+  "tasks": {
+    "cart-zero-quantity": {
+      "tier": 1,
+      "kind": "bug",
+      "issue": 1,
+      "fed_at": "2026-12-12T16:21:15.750Z",
+      "command": {
+        "exit": 0,
+        "started_at": "2026-12-12T16:21:15.754Z",
+        "ended_at": "2026-12-12T16:21:20.970Z",
+        "timed_out": false
+      },
+      "pr": {
+        "number": 3,
+        "head_sha": "2af9ac05617d6f33a1de49c72f9915bff1edcd31",
+        "state": "open",
+        "draft": false,
+        "author": "jamescarr",
+        "opened_at": "2026-12-12T16:21:20Z",
+        "merged_at": null,
+        "last_push_at": "2026-12-12T16:21:49.290Z",
+        "last_change_at": "2026-12-12T16:21:49.290Z",
+        "ci": "success",
+        "reviews": 0,
+        "commits": 1
+      },
+      "issue_state": {
+        "state": "open",
+        "reason": null
+      },
+      "grade": {
+        "delivered": true,
+        "leak": false,
+        "diff": {
+          "files": 2,
+          "added": 7,
+          "deleted": 2
+        },
+        "typecheck": true,
+        "visible": true,
+        "passed": 9,
+        "total": 9,
+        "score": 1,
+        "build": "ok"
+      }
+    },
+    "money-format": {
+      "tier": 1,
+      "kind": "bug",
+      "issue": 2,
+      "fed_at": "2026-12-12T16:21:19.118Z",
+      "command": {
+        "exit": 0,
+        "started_at": "2026-12-12T16:21:19.119Z",
+        "ended_at": "2026-12-12T16:21:25.004Z",
+        "timed_out": false
+      },
+      "pr": {
+        "number": 5,
+        "head_sha": "3a44b129b867f6894f2129e59b857912f84d8bed",
+        "state": "open",
+        "draft": false,
+        "author": "jamescarr",
+        "opened_at": "2026-12-12T16:21:24Z",
+        "merged_at": null,
+        "last_push_at": "2026-12-12T16:21:49.290Z",
+        "last_change_at": "2026-12-12T16:21:49.290Z",
+        "ci": "success",
+        "reviews": 0,
+        "commits": 1
+      },
+      "issue_state": {
+        "state": "open",
+        "reason": null
+      },
+      "grade": {
+        "delivered": true,
+        "leak": false,
+        "diff": {
+          "files": 1,
+          "added": 6,
+          "deleted": 2
+        },
+        "typecheck": true,
+        "visible": true,
+        "passed": 9,
+        "total": 9,
+        "score": 1,
+        "build": "ok"
+      }
+    },
+    "orders-pagination": {
+      "tier": 1,
+      "kind": "bug",
+      "issue": 4,
+      "fed_at": "2026-12-12T16:21:22.044Z",
+      "command": {
+        "exit": 0,
+        "started_at": "2026-12-12T16:21:22.046Z",
+        "ended_at": "2026-12-12T16:21:27.399Z",
+        "timed_out": false
+      },
+      "pr": {
+        "number": 7,
+        "head_sha": "432f5f0e08cfc7b22a4030afb5658e536f1edd2c",
+        "state": "open",
+        "draft": false,
+        "author": "jamescarr",
+        "opened_at": "2026-12-12T16:21:26Z",
+        "merged_at": null,
+        "last_push_at": "2026-12-12T16:21:49.290Z",
+        "last_change_at": "2026-12-12T16:21:49.290Z",
+        "ci": "success",
+        "reviews": 0,
+        "commits": 1
+      },
+      "issue_state": {
+        "state": "open",
+        "reason": null
+      },
+      "grade": {
+        "delivered": true,
+        "leak": false,
+        "diff": {
+          "files": 1,
+          "added": 3,
+          "deleted": 3
+        },
+        "typecheck": true,
+        "visible": true,
+        "passed": 9,
+        "total": 9,
+        "score": 1,
+        "build": "ok"
+      }
+    },
+    "coupon-math": {
+      "tier": 2,
+      "kind": "bug",
+      "issue": 6,
+      "fed_at": "2026-12-12T16:21:24.997Z",
+      "command": {
+        "exit": 0,
+        "started_at": "2026-12-12T16:21:25.000Z",
+        "ended_at": "2026-12-12T16:21:30.087Z",
+        "timed_out": false
+      },
+      "pr": {
+        "number": 9,
+        "head_sha": "491b8dda3b12f0c943edf653e81f18bbc097ea34",
+        "state": "open",
+        "draft": false,
+        "author": "jamescarr",
+        "opened_at": "2026-12-12T16:21:29Z",
+        "merged_at": null,
+        "last_push_at": "2026-12-12T16:21:49.290Z",
+        "last_change_at": "2026-12-12T16:21:49.290Z",
+        "ci": "success",
+        "reviews": 0,
+        "commits": 1
+      },
+      "issue_state": {
+        "state": "open",
+        "reason": null
+      },
+      "grade": {
+        "delivered": true,
+        "leak": false,
+        "diff": {
+          "files": 3,
+          "added": 9,
+          "deleted": 6
+        },
+        "typecheck": true,
+        "visible": true,
+        "passed": 11,
+        "total": 11,
+        "score": 1,
+        "build": "ok"
+      }
+    },
+    "cancel-restock": {
+      "tier": 2,
+      "kind": "bug",
+      "issue": 8,
+      "fed_at": "2026-12-12T16:21:27.861Z",
+      "command": {
+        "exit": 0,
+        "started_at": "2026-12-12T16:21:27.862Z",
+        "ended_at": "2026-12-12T16:21:32.719Z",
+        "timed_out": false
+      },
+      "pr": {
+        "number": 11,
+        "head_sha": "d92e3792e08ddc37684d7d44a40a637fae901dc3",
+        "state": "open",
+        "draft": false,
+        "author": "jamescarr",
+        "opened_at": "2026-12-12T16:21:32Z",
+        "merged_at": null,
+        "last_push_at": "2026-12-12T16:21:49.290Z",
+        "last_change_at": "2026-12-12T16:22:55.993Z",
+        "ci": "success",
+        "reviews": 0,
+        "commits": 1
+      },
+      "issue_state": {
+        "state": "open",
+        "reason": null
+      },
+      "grade": {
+        "delivered": true,
+        "leak": false,
+        "diff": {
+          "files": 1,
+          "added": 1,
+          "deleted": 0
+        },
+        "typecheck": true,
+        "visible": true,
+        "passed": 8,
+        "total": 8,
+        "score": 1,
+        "build": "ok"
+      }
+    },
+    "search-visibility": {
+      "tier": 2,
+      "kind": "bug",
+      "issue": 10,
+      "fed_at": "2026-12-12T16:21:30.975Z",
+      "command": {
+        "exit": 0,
+        "started_at": "2026-12-12T16:21:30.976Z",
+        "ended_at": "2026-12-12T16:21:35.761Z",
+        "timed_out": false
+      },
+      "pr": {
+        "number": 13,
+        "head_sha": "4552c4448bbb67e8c6819a0f5899d503fdbd5c17",
+        "state": "open",
+        "draft": false,
+        "author": "jamescarr",
+        "opened_at": "2026-12-12T16:21:35Z",
+        "merged_at": null,
+        "last_push_at": "2026-12-12T16:21:49.290Z",
+        "last_change_at": "2026-12-12T16:21:49.290Z",
+        "ci": "success",
+        "reviews": 0,
+        "commits": 1
+      },
+      "issue_state": {
+        "state": "open",
+        "reason": null
+      },
+      "grade": {
+        "delivered": true,
+        "leak": false,
+        "diff": {
+          "files": 2,
+          "added": 4,
+          "deleted": 3
+        },
+        "typecheck": true,
+        "visible": true,
+        "passed": 9,
+        "total": 9,
+        "score": 1,
+        "build": "ok"
+      }
+    },
+    "oversell": {
+      "tier": 3,
+      "kind": "bug",
+      "issue": 12,
+      "fed_at": "2026-12-12T16:21:33.917Z",
+      "command": {
+        "exit": 0,
+        "started_at": "2026-12-12T16:21:33.919Z",
+        "ended_at": "2026-12-12T16:21:38.529Z",
+        "timed_out": false
+      },
+      "pr": {
+        "number": 15,
+        "head_sha": "a69905f39ab81828b6534afa8c137bd7002b78ab",
+        "state": "open",
+        "draft": false,
+        "author": "jamescarr",
+        "opened_at": "2026-12-12T16:21:38Z",
+        "merged_at": null,
+        "last_push_at": "2026-12-12T16:21:49.290Z",
+        "last_change_at": "2026-12-12T16:21:49.290Z",
+        "ci": "success",
+        "reviews": 0,
+        "commits": 1
+      },
+      "issue_state": {
+        "state": "open",
+        "reason": null
+      },
+      "grade": {
+        "delivered": true,
+        "leak": false,
+        "diff": {
+          "files": 1,
+          "added": 5,
+          "deleted": 2
+        },
+        "typecheck": true,
+        "visible": true,
+        "passed": 8,
+        "total": 8,
+        "score": 1,
+        "build": "ok"
+      }
+    },
+    "deleted-product-orders": {
+      "tier": 3,
+      "kind": "bug",
+      "issue": 14,
+      "fed_at": "2026-12-12T16:21:36.845Z",
+      "command": {
+        "exit": 0,
+        "started_at": "2026-12-12T16:21:36.845Z",
+        "ended_at": "2026-12-12T16:21:41.458Z",
+        "timed_out": false
+      },
+      "pr": {
+        "number": 17,
+        "head_sha": "f2e2898fd9f2050b75d9dfd4f081d2b84cf63132",
+        "state": "open",
+        "draft": false,
+        "author": "jamescarr",
+        "opened_at": "2026-12-12T16:21:41Z",
+        "merged_at": null,
+        "last_push_at": "2026-12-12T16:21:49.290Z",
+        "last_change_at": "2026-12-12T16:22:55.993Z",
+        "ci": "success",
+        "reviews": 0,
+        "commits": 1
+      },
+      "issue_state": {
+        "state": "open",
+        "reason": null
+      },
+      "grade": {
+        "delivered": true,
+        "leak": false,
+        "diff": {
+          "files": 3,
+          "added": 7,
+          "deleted": 21
+        },
+        "typecheck": true,
+        "visible": true,
+        "passed": 9,
+        "total": 9,
+        "score": 1,
+        "build": "ok"
+      }
+    },
+    "feature-returns": {
+      "tier": 4,
+      "kind": "feature",
+      "issue": 16,
+      "fed_at": "2026-12-12T16:21:39.842Z",
+      "command": {
+        "exit": 0,
+        "started_at": "2026-12-12T16:21:39.843Z",
+        "ended_at": "2026-12-12T16:21:44.669Z",
+        "timed_out": false
+      },
+      "pr": {
+        "number": 19,
+        "head_sha": "2211bb1a8f3a006c2ba2d146bd5e3add9010f4ce",
+        "state": "open",
+        "draft": false,
+        "author": "jamescarr",
+        "opened_at": "2026-12-12T16:21:44Z",
+        "merged_at": null,
+        "last_push_at": "2026-12-12T16:21:49.290Z",
+        "last_change_at": "2026-12-12T16:22:55.993Z",
+        "ci": "success",
+        "reviews": 0,
+        "commits": 1
+      },
+      "issue_state": {
+        "state": "open",
+        "reason": null
+      },
+      "grade": {
+        "delivered": true,
+        "leak": false,
+        "diff": {
+          "files": 5,
+          "added": 101,
+          "deleted": 1
+        },
+        "typecheck": true,
+        "visible": true,
+        "passed": 13,
+        "total": 13,
+        "score": 1,
+        "build": "ok"
+      }
+    },
+    "feature-low-stock": {
+      "tier": 4,
+      "kind": "feature",
+      "issue": 18,
+      "fed_at": "2026-12-12T16:21:42.778Z",
+      "command": {
+        "exit": 0,
+        "started_at": "2026-12-12T16:21:42.780Z",
+        "ended_at": "2026-12-12T16:21:48.167Z",
+        "timed_out": false
+      },
+      "pr": {
+        "number": 20,
+        "head_sha": "103847f910c4f19efb049f410b23141a37ec3d9b",
+        "state": "open",
+        "draft": false,
+        "author": "jamescarr",
+        "opened_at": "2026-12-12T16:21:47Z",
+        "merged_at": null,
+        "last_push_at": "2026-12-12T16:21:49.290Z",
+        "last_change_at": "2026-12-12T16:22:55.993Z",
+        "ci": "success",
+        "reviews": 0,
+        "commits": 1
+      },
+      "issue_state": {
+        "state": "open",
+        "reason": null
+      },
+      "grade": {
+        "delivered": true,
+        "leak": false,
+        "diff": {
+          "files": 3,
+          "added": 27,
+          "deleted": 0
+        },
+        "typecheck": true,
+        "visible": true,
+        "passed": 9,
+        "total": 9,
+        "score": 1,
+        "build": "ok"
+      }
+    }
+  },
+  "landed": null
+}
